@@ -55,7 +55,7 @@ from DHParser.log import start_logging, suspend_logging, resume_logging
 from DHParser.nodetree import Node, WHITESPACE_PTYPE, TOKEN_PTYPE, RootNode, Path, pick_from_path, \
     node_names
 from DHParser.parse import Grammar, PreprocessorToken, Whitespace, Drop, AnyChar, Parser, \
-    Lookbehind, Lookahead, Alternative, Pop, Text, Synonym, Counted, Interleave, INFINITE, ERR, \
+    Lookbehind, Lookahead, Alternative, Pop, Text, Synonym, Counted, Interleave, ERR, \
     Option, NegativeLookbehind, OneOrMore, RegExp, Retrieve, Series, Capture, TreeReduction, \
     ZeroOrMore, Forward, NegativeLookahead, Required, CombinedParser, Custom, mixin_comment, \
     last_value, matching_bracket, optional_last_value, SmartRE, RX_NEVER_MATCH
@@ -64,7 +64,7 @@ from DHParser.pipeline import create_parser_junction, create_preprocess_junction
 from DHParser.preprocess import nil_preprocessor, PreprocessorFunc, PreprocessorResult, \
     gen_find_include_func, preprocess_includes, make_preprocessor, chain_preprocessors
 from DHParser.stringview import StringView
-from DHParser.toolkit import re, is_filename, load_if_file, cpu_count, \
+from DHParser.toolkit import re, is_filename, load_if_file, cpu_count, INFINITE, \
     ThreadLocalSingletonFactory, expand_table, md5, as_list, static
 from DHParser.trace import set_tracer, resume_notices_on, trace_history
 from DHParser.transform import is_empty, remove_if, TransformationDict, TransformerFunc, \
@@ -141,9 +141,9 @@ class ts2pythonGrammar(Grammar):
     literal = Forward()
     type = Forward()
     types = Forward()
-    source_hash__ = "160d73281ad19280802f1481cb43ad48"
+    source_hash__ = "82bb5d432b22175ac9f049606e6ef1d4"
     early_tree_reduction__ = CombinedParser.MERGE_TREETOPS
-    disposable__ = re.compile('(?:_string$|DOT$|_quoted_identifier$|_part$|FRAC$|_top_level_literal$|EXP$|_top_level_assignment$|_keyword$|EOF$|_array_ellipsis$|_namespace$|INT$|NEG$|_reserved$)')
+    disposable__ = re.compile('(?:_part$|FRAC$|INT$|_quoted_identifier$|_keyword$|_top_level_literal$|_reserved$|_string$|NEG$|_namespace$|DOT$|_top_level_assignment$|_array_ellipsis$|EOF$|EXP$)')
     static_analysis_pending__ = []  # type: List[bool]
     parser_initialization__ = ["upon instantiation"]
     COMMENT__ = r'(?://.*)\n?|(?:/\*(?:.|\n)*?\*/) *\n?'
@@ -360,7 +360,7 @@ def mark_exported_identifier(p: Path):
                 item.attr['export'] = "True"
                 break
         else:
-           add_error(path, "No related identifier found for export modifier!", ERROR) 
+           add_error(path, "No related identifier found for export modifier!", ERROR)
 
 
 ts2python_AST_transformation_table = {
@@ -851,7 +851,7 @@ class ts2pythonCompiler(Compiler):
         if self.export and self.generate_all_special:
             self.export.sort()
             exports = ['\n\n__all__ = (',
-                       ",\n           ".join(self.export), 
+                       ",\n           ".join(self.export),
                        ')\n\n']
             code_blocks.append(''.join(exports))
         code_blocks.append(python_code)

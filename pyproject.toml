@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "ts2python"
-version = "0.8.4"
+version = "0.8.5"
 description = "Python-Interoperability for Typescript-Interfaces"
 
 license = "Apache-2.0"
@@ -49,7 +49,7 @@ packages = [
 
 [tool.poetry.dependencies]
 python = "^3.8"
-DHParser = { version = "^1.9.7", optional = false }
+DHParser = { version = "^1.9.13", optional = false }
 typing_extensions = { version = "^4.7", optional = true }
 
 [tool.poetry.scripts]

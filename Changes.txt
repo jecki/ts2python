@@ -1,3 +1,7 @@
+Version 0.8.5
+.............
+- DHParser Version requirement raised to 1.9.13, because of a security fix in DHParser
+
 Version 0.8.4
 -------------
 - fix bad tag v08.3

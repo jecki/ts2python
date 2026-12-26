@@ -83,7 +83,7 @@ from DHParser.transform import is_empty, remove_if, TransformationDict, Transfor
 from DHParser import parse as parse_namespace__
 
 
-version = "0.8.4"
+version = "0.8.5"
 
 
 #######################################################################
@@ -141,9 +141,9 @@ class ts2pythonGrammar(Grammar):
     literal = Forward()
     type = Forward()
     types = Forward()
-    source_hash__ = "82bb5d432b22175ac9f049606e6ef1d4"
+    source_hash__ = "243dbc18a4a393dd2378558f2118cbea"
     early_tree_reduction__ = CombinedParser.MERGE_TREETOPS
-    disposable__ = re.compile('(?:_part$|FRAC$|INT$|_quoted_identifier$|_keyword$|_top_level_literal$|_reserved$|_string$|NEG$|_namespace$|DOT$|_top_level_assignment$|_array_ellipsis$|EOF$|EXP$)')
+    disposable__ = re.compile('(?:INT$|FRAC$|EOF$|_top_level_assignment$|NEG$|EXP$|_reserved$|_keyword$|_namespace$|_quoted_identifier$|_string$|_array_ellipsis$|_part$|DOT$|_top_level_literal$)')
     static_analysis_pending__ = []  # type: List[bool]
     parser_initialization__ = ["upon instantiation"]
     COMMENT__ = r'(?://.*)\n?|(?:/\*(?:.|\n)*?\*/) *\n?'
